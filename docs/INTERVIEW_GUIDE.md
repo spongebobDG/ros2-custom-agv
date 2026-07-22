@@ -36,7 +36,7 @@
 
 - Python, YAML, XML, map 파일을 GitHub Actions에서 자동 검사
 - Ubuntu 22.04/ROS 2 Humble에서 package-level `colcon build` 확인
-- 지도 9개는 포함하지만 rosbag·주행 성공률·CPU/RAM 측정은 아직 미첨부
+- 지도 9개와 실기 영상은 포함하지만 rosbag·주행 성공률·CPU/RAM 측정은 아직 미첨부
 - 전체 재현에는 companion package와 실기 장비가 필요
 
 ### 5. Next improvement
@@ -104,7 +104,7 @@
 
 ## Media-day checklist
 
-1. 촬영에 사용한 commit SHA 기록
+1. 공개 실기 영상과 원본 SHA-256 기록 — 완료
 2. 하드웨어 전체, 배선, 센서 위치 사진 촬영
 3. `/scan`, `/odom`, TF, map이 함께 보이는 RViz 캡처
 4. 동일 경로 센서 구성 A/B/C rosbag 저장

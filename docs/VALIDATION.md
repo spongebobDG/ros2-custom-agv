@@ -20,6 +20,7 @@ bash -n scripts/setup_remote_pc.sh
 - 의도한 센서별 EKF 활성 상태
 - launch에서 참조한 ROS package의 `package.xml` 선언
 - map YAML과 PGM 이미지 연결 및 이미지 크기
+- 공개 MP4/WebP의 파일 signature와 GitHub 파일 크기 제한
 - README, LICENSE, 주요 문서 존재
 
 ## ROS 2 integration validation
@@ -89,4 +90,6 @@ ros2 topic echo /diagnostics --once
 
 ## Current evidence boundary
 
-현재 저장소에는 9개의 지도 파일과 설정 변경 이력이 있지만 원본 rosbag, 주행 영상, 위치 기준점, CPU/RAM 로그는 포함되어 있지 않습니다. 따라서 지도 생성과 설계 의도는 코드로 확인할 수 있지만 정량 성능은 아직 주장하지 않습니다.
+현재 저장소에는 9개의 지도, 2분 51초 실기 주행 영상, 40초 하이라이트와 대표 이미지가 있습니다. 영상으로 실제 하드웨어가 테스트 코스에서 이동하고 외부 장애물이 투입되는 장면은 확인할 수 있습니다.
+
+다만 영상에는 실행 launch 명령, `/cmd_vel` 발생원, RViz 화면, rosbag, 위치 기준점, CPU/RAM 로그가 연결되어 있지 않습니다. 따라서 이를 Nav2 자율주행 성공률이나 장애물 회피 성능의 정량 증거로 사용하지 않습니다.
