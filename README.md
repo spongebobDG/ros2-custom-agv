@@ -158,6 +158,7 @@ SLAM 파라미터는 하나의 YAML을 단일 원본으로 사용하며 지도 �
 ## 저장소 안내
 
 - [Architecture](docs/ARCHITECTURE.md): 노드·토픽·TF 구조와 설계 판단
+- [Interview Guide](docs/INTERVIEW_GUIDE.md): 30초 소개, 발표 흐름, 예상 질문
 - [Validation](docs/VALIDATION.md): 자동 검사와 실기 측정 계획
 - [Troubleshooting](docs/TROUBLESHOOTING.md): DDS, TF, sim time, serial 점검
 - [Media Guide](docs/media/README.md): 추후 사진·영상 추가 규칙

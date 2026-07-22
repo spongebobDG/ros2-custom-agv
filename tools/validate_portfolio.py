@@ -149,6 +149,7 @@ def validate_repository_contract() -> None:
         "README.md",
         "LICENSE",
         "docs/ARCHITECTURE.md",
+        "docs/INTERVIEW_GUIDE.md",
         "docs/VALIDATION.md",
         "docs/TROUBLESHOOTING.md",
         "docs/media/README.md",
