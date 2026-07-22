@@ -1,0 +1,38 @@
+# ros_gz_bridge 토픽 브릿지 설정 (Ignition Fortress ↔ ROS 2 Humble)
+#
+# 방향 표기:
+#   GZ_TO_ROS  : Gazebo → ROS2 (센서 데이터, 상태)
+#   ROS_TO_GZ  : ROS2 → Gazebo (명령)
+#
+# 사용 예:
+#   ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=<this_file>
+
+- topic_name: /cmd_vel
+  ros_type_name: geometry_msgs/msg/Twist
+  gz_type_name: gz.msgs.Twist
+  direction: ROS_TO_GZ
+
+- topic_name: /odom
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: gz.msgs.Odometry
+  direction: GZ_TO_ROS
+
+- topic_name: /tf
+  ros_type_name: tf2_msgs/msg/TFMessage
+  gz_type_name: gz.msgs.Pose_V
+  direction: GZ_TO_ROS
+
+- topic_name: /scan
+  ros_type_name: sensor_msgs/msg/LaserScan
+  gz_type_name: gz.msgs.LaserScan
+  direction: GZ_TO_ROS
+
+- topic_name: /imu/data
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: gz.msgs.IMU
+  direction: GZ_TO_ROS
+
+- topic_name: /joint_states
+  ros_type_name: sensor_msgs/msg/JointState
+  gz_type_name: gz.msgs.Model
+  direction: GZ_TO_ROS

@@ -1,0 +1,32 @@
+# YDLidar TG-15 파라미터 설정
+# TG-15 스펙: TOF 방식, 최대 15m, 최대 20Hz, 20kHz 샘플링
+# 참고: https://www.ydlidar.com/products/view/21.html
+
+ydlidar_ros2_driver_node:
+  ros__parameters:
+    port: '/dev/ttyAGV_LIDAR'   # udev 심볼릭 링크
+    frame_id: 'laser_link'       # URDF laser_link 와 일치
+    ignore_array: ''
+
+    baudrate: 512000             # TG-15 고정 보드레이트
+    lidar_type: 0                # 0 = TYPE_TRIANGLE (TG 시리즈 공식 설정값)
+    device_type: 0               # 0 = YDLIDAR_TYPE_SERIAL
+    sample_rate: 20              # 20kHz
+    abnormal_check_count: 4
+
+    fixed_resolution: true             # 항상 2030포인트 고정 출력 (slam_toolbox 포인트수 불일치 방지)
+    reversion: true
+    inverted: true
+    auto_reconnect: true
+    isSingleChannel: false
+    intensity: false
+    support_motor_dtr: false
+
+    angle_max:  180.0            # 스캔 범위 (도)
+    angle_min: -180.0
+    range_max: 15.0              # 최대 측정 거리 (m)
+    range_min: 0.05              # 최소 측정 거리 (m)
+    frequency: 10.0              # 스캔 주파수 (Hz) — scan_frequency 아님!
+
+    invalid_range_is_inf: false
+    point_cloud_preservative: false

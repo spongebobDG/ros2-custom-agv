@@ -1,0 +1,14 @@
+# AGV 하드웨어 파라미터 설정 파일
+# ESP32가 STS3215 모터 제어 + MPU6050 Madgwick 필터를 담당합니다.
+# agv_base_node 는 ESP32와 단일 시리얼 포트로 통신합니다.
+
+agv_base_node:
+  ros__parameters:
+    serial_port: '/dev/ttyAGV_IMU'   # ESP32 시리얼 (udev 심볼릭 링크)
+    baud_rate: 115200
+    wheel_radius: 0.0335              # m (67mm 바퀴 실측값)
+    wheel_separation: 0.1786          # m (좌우 바퀴 중심 간 거리 실측값) 26_05_14 수정 : 0.175 > 0.1786
+    heartbeat_interval: 0.5           # 초 (ESP32 워치독 갱신 주기)
+    angular_invert: true              # true = cmd_vel 회전 방향 반전 (모터 제어)
+    odom_angular_invert: true         # true = 오도메트리 회전 방향 반전 (엔코더 부호)
+    max_angular_vel: 0.5              # rad/s — SLAM 중 회전 속도 상한 (~28°/s)

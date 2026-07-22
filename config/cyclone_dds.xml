@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CycloneDDS 피어 디스커버리 설정
+  ─────────────────────────────────────────────────────────────────
+  WiFi 환경에서 멀티캐스트가 막히는 경우, 유니캐스트 피어를 직접 지정해
+  안정적인 ROS2 노드 발견을 보장합니다.
+
+  사용 방법:
+    export CYCLONEDDS_URI=file:///path/to/cyclone_dds.xml
+    또는 ~/.bashrc / ~/.profile 에 영구 등록
+
+  ⚠ RPi4B IP와 원격 PC IP를 실제 환경에 맞게 수정하세요.
+  ─────────────────────────────────────────────────────────────────
+-->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="any">
+    <General>
+      <!-- 사용할 네트워크 인터페이스 (wlan0 또는 eth0) -->
+      <!-- <NetworkInterfaceAddress>auto</NetworkInterfaceAddress> -->
+    </General>
+
+    <Discovery>
+      <!--
+        피어 목록: RPi4B와 원격 PC의 IP를 모두 기재합니다.
+        ┌──────────────────────────────────────────────────────┐
+        │  RPi4B IP       : 192.168.0.9  (현재 확인된 값)     │
+        │  Remote PC IP   : 192.168.0.200  (예시)             │
+        └──────────────────────────────────────────────────────┘
+      -->
+      <Peers>
+        <Peer Address="192.168.0.9"/>    <!-- RPi4B using Docker host networking -->
+        <Peer Address="192.168.0.200"/>  <!-- Remote PC ← 실제 IP로 수정 -->
+      </Peers>
+
+      <!-- 멀티캐스트 사용 가능한 환경에서는 아래 줄 주석 해제 -->
+      <!-- <MulticastRecvNetworkInterfaceAddresses>auto</MulticastRecvNetworkInterfaceAddresses> -->
+    </Discovery>
+
+    <Internal>
+      <!-- 레이턴시 감소: 소규모 로봇 시스템에 권장 -->
+      <MaxMessageSize>65536B</MaxMessageSize>
+      <FragmentSize>4096B</FragmentSize>
+    </Internal>
+  </Domain>
+</CycloneDDS>

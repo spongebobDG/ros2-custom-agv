@@ -1,0 +1,83 @@
+# robot_localization EKF 설정
+# 엔코더 선속도 + IMU 자이로 각속도 + LiDAR 스캔 매칭 자세의 3센서 융합
+#
+# 융합 전략:
+#   /odom_enc   → vx (엔코더 선속도: 직진 신뢰도 높음)
+#   /imu/data   → angular_velocity.z (자이로: 순간 각속도 정확)
+#   /odom_lidar → x, y, yaw (로컬 스캔 매칭 자세; 휠 슬립 보정)
+#
+# EKF가 odom → base_footprint TF 퍼블리시
+
+ekf_filter_node:
+  ros__parameters:
+    frequency: 10.0           # Hz — RPi4B 부하 고려 30.0 > 10.0으로 낮춤 26_05_17
+    # 입력 주기(10 Hz)와 동일한 0.1초는 지터에 취약하므로 2.5주기까지 허용
+    sensor_timeout: 0.25
+    two_d_mode: true          # 평면 주행
+
+    map_frame:       map
+    odom_frame:      odom
+    base_link_frame: base_footprint
+    world_frame:     odom
+
+    publish_tf:           true
+    publish_acceleration: false
+    print_diagnostics:    true
+
+    # ── 소스 1: 엔코더 오도메트리 ─────────────────────────────────
+    # 직진 선속도(vx)만 사용 — 각속도는 IMU와 LiDAR가 더 정확
+    odom0: /odom_enc
+    # [x, y, z, roll, pitch, yaw, vx, vy, vz, v_roll, v_pitch, v_yaw, ax, ay, az]
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  false, false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative:     false
+    odom0_queue_size:   10
+
+    # ── 소스 2: IMU 자이로 각속도 ────────────────────────────────
+    # angular_velocity.z만 사용 (orientation 드리프트 제외)
+    imu0: /imu/data
+    # [x, y, z, roll, pitch, yaw, vx, vy, vz, v_roll, v_pitch, v_yaw, ax, ay, az]
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_differential:                      false
+    imu0_relative:                          false
+    imu0_remove_gravitational_acceleration: true
+    imu0_queue_size:                        10
+
+    # ── 소스 3: LiDAR 오도메트리 (rf2o) ──────────────────────────
+    # 엔코더와 다른 관측원인 스캔 매칭의 x, y, yaw 자세만 사용합니다.
+    # 동일 메시지에서 계산된 pose와 twist를 함께 넣어 정보를 중복 계상하지 않습니다.
+    odom1: /odom_lidar
+    odom1_config: [true,  true,  false,
+                   false, false, true,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    odom1_differential: false
+    odom1_relative:     false
+    odom1_queue_size:   10
+
+    # ── 프로세스 노이즈 공분산 (15×15) ────────────────────────────
+    # 주의: 모든 값을 float(0.0)으로 작성 — ROS2 파라미터 파서 타입 혼재 오류 방지
+    process_noise_covariance: [0.05,  0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.05,  0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.06,  0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.03,  0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.03,  0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.06,  0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.025,  0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.025,  0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.04,  0.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.01,  0.0,   0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.01,  0.0,   0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.02,  0.0,   0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.01,  0.0,   0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.01,  0.0,
+                               0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.0,    0.0,    0.0,   0.0,   0.0,   0.0,   0.0,   0.0,   0.015]

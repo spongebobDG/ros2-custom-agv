@@ -1,0 +1,27 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# ROS runtime artifacts
+*.bag
+*.db3
+*.mcap
+rosbag2_*/
+
+# Local-only configuration
+.env
+config/cyclone_dds.local.xml
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+__MACOSX/
