@@ -20,6 +20,18 @@
 
 구동부 드라이버, URDF, Nav2 파라미터, Cartographer 설정은 companion package인 `my_agv_base`, `my_agv_description`, `my_agv_nav2`, `my_agv_cartographer`에 있습니다. 해당 소스는 현재 제공된 자료에 포함되지 않아 이 저장소만으로 전체 시스템을 재현할 수는 없습니다. 포트폴리오에서는 이 한계를 숨기지 않고 패키지 경계를 명시합니다.
 
+## Demo
+
+[![실기 AGV 주행 영상](docs/media/agv-real-hardware-demo.webp)](docs/media/agv-demo-highlight.mp4)
+
+이미지를 누르면 면접용 40초 하이라이트가 열립니다.
+
+- [전체 실기 주행 영상 — 2분 51초, 12.1MB](docs/media/agv-real-hardware-demo.mp4)
+- [외부 장애물 투입 구간 하이라이트 — 40초, 4.0MB](docs/media/agv-demo-highlight.mp4)
+- 공개본 사양: 720×1280, H.264, 30fps, 무음, 촬영 메타데이터 제거
+
+영상은 실제 제작한 AGV가 제한된 테스트 코스에서 이동하고 후반부에 외부 장애물이 투입되는 장면을 보여줍니다. 단일 영상만으로 제어 모드, Nav2 목표 도달 성공률, 위치 정확도까지 입증할 수는 없으므로 해당 항목은 별도 측정 전까지 미검증으로 둡니다.
+
 ## 시스템 구조
 
 ```mermaid
@@ -129,35 +141,37 @@ SLAM 파라미터는 하나의 YAML을 단일 원본으로 사용하며 지도 �
 | Python/YAML/XML/PGM 정적 검증 | 자동화 완료 | `tools/validate_portfolio.py`, GitHub Actions |
 | EKF mask 및 공분산 크기 | 자동 검증 | encoder `vx`, IMU `v_yaw`, LiDAR `x/y/yaw`, 15×15 |
 | 지도 산출물 | 9개 포함 | `worlds/*.pgm`, `worlds/*.yaml` |
+| 실기 주행 영상 | 공개 완료 | 40초 하이라이트, 2분 51초 전체본 |
 | ROS 2 Humble package build | 통과 | WSL Ubuntu 22.04, Humble, `colcon build` |
 | 전체 로봇 통합 실행 | 미검증 | companion package와 실기 장비 필요 |
-| 실기 반복 주행·자원 사용량 | 미측정 | 영상, rosbag, 측정표 미첨부 |
+| 실기 정량 성능 | 미측정 | rosbag, 기준점, 반복 측정표 미첨부 |
 | 시뮬레이션 재현 | companion package 추가 후 검증 예정 | URDF/Nav2/Cartographer 설정 미포함 |
 
 측정할 지표와 재현 절차는 [Validation](docs/VALIDATION.md)에 정리했습니다. 확인되지 않은 성능 수치는 기재하지 않습니다.
 
-## 미디어 추가 예정
+## 미디어 및 증거
 
-실기 사진과 주행 영상은 후속으로 `docs/media`에 추가합니다. README에는 아래 증거만 선별해 노출할 예정입니다.
+실기 주행 전체본, 면접용 하이라이트, 대표 이미지와 장애물 투입 장면을 `docs/media`에 추가했습니다. 다음 자료는 후속 촬영·측정 후 보완합니다.
 
 1. 하드웨어 전체 구성 및 센서 장착 위치
 2. RViz의 map/odom/scan/TF 화면
 3. SLAM 전후 지도 비교
-4. Nav2 목표 주행과 장애물 회피 영상
+4. 실행 명령과 rosbag이 연결된 Nav2 목표 주행 검증
 
-파일명과 촬영 체크리스트는 [Media Guide](docs/media/README.md)에 있습니다.
+영상 변환 정보, 해시와 추가 촬영 체크리스트는 [Media Guide](docs/media/README.md)에 있습니다.
 
 ## 알려진 한계와 다음 작업
 
 - 고정 시간 기반 Gazebo 기동 순서를 lifecycle/readiness 기반으로 교체
 - 동일 LiDAR를 rf2o와 SLAM이 함께 사용할 때의 상관 오차 비교 실험
 - companion package 공개 또는 재현 가능한 최소 mock package 제공
-- 실기 rosbag, CPU/RAM 사용률, 위치 오차, Nav2 성공률 첨부
+- 실기 rosbag, RViz 캡처, CPU/RAM 사용률, 위치 오차, Nav2 성공률 첨부
 - udev 규칙, BOM, 배선도 추가
 
 ## 저장소 안내
 
 - [Architecture](docs/ARCHITECTURE.md): 노드·토픽·TF 구조와 설계 판단
+- [Interview Guide](docs/INTERVIEW_GUIDE.md): 30초 소개, 발표 흐름, 예상 질문
 - [Validation](docs/VALIDATION.md): 자동 검사와 실기 측정 계획
 - [Troubleshooting](docs/TROUBLESHOOTING.md): DDS, TF, sim time, serial 점검
 - [Media Guide](docs/media/README.md): 추후 사진·영상 추가 규칙

@@ -144,11 +144,39 @@ def validate_maps(parsed: dict[Path, object]) -> int:
     return len(map_yamls)
 
 
+def validate_media() -> int:
+    media = ROOT / "docs" / "media"
+    mp4_files = (
+        media / "agv-demo-highlight.mp4",
+        media / "agv-real-hardware-demo.mp4",
+    )
+    webp_files = (
+        media / "agv-obstacle-test.webp",
+        media / "agv-real-hardware-demo.webp",
+    )
+
+    for path in mp4_files:
+        check(path.is_file(), f"Missing MP4 evidence: {path}")
+        check(1_000_000 < path.stat().st_size < 100_000_000, f"Unexpected MP4 size: {path}")
+        with path.open("rb") as stream:
+            header = stream.read(12)
+        check(len(header) == 12 and header[4:8] == b"ftyp", f"Invalid MP4 signature: {path}")
+
+    for path in webp_files:
+        check(path.is_file(), f"Missing WebP evidence: {path}")
+        with path.open("rb") as stream:
+            header = stream.read(12)
+        check(header[:4] == b"RIFF" and header[8:12] == b"WEBP", f"Invalid WebP signature: {path}")
+
+    return len(mp4_files) + len(webp_files)
+
+
 def validate_repository_contract() -> None:
     required = (
         "README.md",
         "LICENSE",
         "docs/ARCHITECTURE.md",
+        "docs/INTERVIEW_GUIDE.md",
         "docs/VALIDATION.md",
         "docs/TROUBLESHOOTING.md",
         "docs/media/README.md",
@@ -159,6 +187,7 @@ def validate_repository_contract() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     check("미측정" in readme, "README must distinguish unmeasured performance")
     check("companion package" in readme, "README must disclose repository scope")
+    check("agv-demo-highlight.mp4" in readme, "README must link the interview demo")
 
 
 def main() -> int:
@@ -169,6 +198,7 @@ def main() -> int:
         validate_ekf(parsed)
         validate_dependencies()
         map_count = validate_maps(parsed)
+        media_count = validate_media()
         validate_repository_contract()
     except (AssertionError, KeyError, TypeError, ValueError, ET.ParseError, yaml.YAMLError, SyntaxError) as error:
         print(f"VALIDATION FAILED: {error}", file=sys.stderr)
@@ -176,7 +206,8 @@ def main() -> int:
 
     print(
         "VALIDATION PASSED: "
-        f"python={python_count}, xml={xml_count}, yaml={yaml_count}, maps={map_count}"
+        f"python={python_count}, xml={xml_count}, yaml={yaml_count}, "
+        f"maps={map_count}, media={media_count}"
     )
     return 0
 
