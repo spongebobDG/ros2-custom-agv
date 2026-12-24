@@ -176,7 +176,6 @@ def validate_repository_contract() -> None:
         "README.md",
         "LICENSE",
         "docs/ARCHITECTURE.md",
-        "docs/INTERVIEW_GUIDE.md",
         "docs/VALIDATION.md",
         "docs/TROUBLESHOOTING.md",
         "docs/media/README.md",
@@ -187,7 +186,7 @@ def validate_repository_contract() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     check("미측정" in readme, "README must distinguish unmeasured performance")
     check("companion package" in readme, "README must disclose repository scope")
-    check("agv-demo-highlight.mp4" in readme, "README must link the interview demo")
+    check("agv-demo-highlight.mp4" in readme, "README must link the highlight demo")
 
 
 def main() -> int:

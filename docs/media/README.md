@@ -1,6 +1,6 @@
 # Media Evidence
 
-이 디렉터리는 면접관이 실제 하드웨어와 검증 범위를 빠르게 확인할 수 있도록 선별한 공개 자료를 보관합니다.
+실제 하드웨어와 검증 범위를 확인할 수 있는 공개 자료를 모은 디렉터리입니다.
 
 ## Included files
 
@@ -8,7 +8,8 @@
 |---|---|---:|
 | `agv-real-hardware-demo.webp` | README 대표 이미지, 원본 80초 지점 | 50KB |
 | `agv-obstacle-test.webp` | 외부 장애물 투입 장면, 원본 126초 지점 | 55KB |
-| `agv-demo-highlight.mp4` | 원본 112–152초 구간의 면접용 하이라이트 | 4.0MB |
+| `agv-demo-highlight.mp4` | 원본 112–152초 구간 하이라이트 | 4.0MB |
+| `agv-demo.gif` | README 미리보기, 하이라이트의 일부를 3.5배속으로 변환 | 2.7MB |
 | `agv-real-hardware-demo.mp4` | 전체 길이 실기 주행 공개본 | 12.1MB |
 
 ## Provenance and encoding
