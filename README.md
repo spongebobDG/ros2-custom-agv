@@ -2,7 +2,7 @@
 
 [![Static validation](https://github.com/spongebobDG/ros2-custom-agv/actions/workflows/validate.yml/badge.svg)](https://github.com/spongebobDG/ros2-custom-agv/actions/workflows/validate.yml)
 
-직접 제작한 2륜 AGV를 ROS 2로 구동하기 위한 패키지입니다. 차량은 ESP32 구동부, 휠 엔코더, IMU, YDLidar TG-15, Raspberry Pi 4로 구성했고, 센서 융합부터 SLAM, Nav2, 원격 시각화까지 하나의 실행 명령으로 연결합니다.
+직접 제작한 2륜 AGV를 ROS 2로 구동하기 위한 패키지입니다. 차량은 ESP32 구동부, 휠 엔코더, IMU, YDLidar TG-15, Raspberry Pi 4로 구성했고, 센서 융합부터 SLAM, Nav2, 원격 시각화까지 연결합니다.
 
 > ROS 2 Humble bringup for a self-built two-wheel AGV: sensor fusion, SLAM, Nav2, simulation, and remote visualization.
 
