@@ -2,9 +2,23 @@
 
 [![Static validation](https://github.com/spongebobDG/ros2-custom-agv/actions/workflows/validate.yml/badge.svg)](https://github.com/spongebobDG/ros2-custom-agv/actions/workflows/validate.yml)
 
-> ROS 2 Humble 기반 2륜 AGV의 실기·시뮬레이션, 센서 융합, SLAM, Nav2, 원격 시각화를 연결하는 orchestration 패키지
+직접 제작한 2륜 AGV를 ROS 2로 구동하기 위한 패키지입니다. 차량은 ESP32 구동부, 휠 엔코더, IMU, YDLidar TG-15, Raspberry Pi 4로 구성했고, 센서 융합부터 SLAM, Nav2, 원격 시각화까지 연결합니다.
 
-이 저장소는 ESP32 기반 구동부, 휠 엔코더, IMU, YDLidar TG-15를 Raspberry Pi 4의 ROS 2 시스템에 통합하기 위해 만든 `my_agv_bringup` 패키지입니다. 하드웨어와 Gazebo가 `/cmd_vel`, `/odom`, `/scan`, `/imu/data` 인터페이스를 공유하도록 구성했습니다.
+> ROS 2 Humble bringup for a self-built two-wheel AGV: sensor fusion, SLAM, Nav2, simulation, and remote visualization.
+
+[![직접 제작한 AGV 주행](docs/media/agv-demo.gif)](docs/media/agv-demo-highlight.mp4)
+
+3.5배속 미리보기입니다. 누르면 원속도 40초 영상이 열립니다.
+
+| 구분 | 내용 |
+|---|---|
+| 차량 | 직접 제작한 2륜 AGV |
+| 센서 | 휠 엔코더, IMU, YDLidar TG-15 |
+| 컴퓨터 | Raspberry Pi 4, ESP32 |
+| 핵심 | EKF 센서 융합, TF 발행자 정리, LiDAR 이상값 처리 |
+| 상태 | 실기 주행 영상 공개, 정량 성능은 미측정 |
+
+하드웨어와 Gazebo는 `/cmd_vel`, `/odom`, `/scan`, `/imu/data` 인터페이스를 함께 사용합니다.
 
 ## 프로젝트 범위
 
@@ -18,13 +32,9 @@
 - CycloneDDS 기반 원격 RViz 모니터링
 - 지도 산출물과 정적 검증 자동화
 
-구동부 드라이버, URDF, Nav2 파라미터, Cartographer 설정은 companion package인 `my_agv_base`, `my_agv_description`, `my_agv_nav2`, `my_agv_cartographer`에 있습니다. 해당 소스는 현재 제공된 자료에 포함되지 않아 이 저장소만으로 전체 시스템을 재현할 수는 없습니다. 포트폴리오에서는 이 한계를 숨기지 않고 패키지 경계를 명시합니다.
+구동부 드라이버, URDF, Nav2 파라미터, Cartographer 설정은 companion package인 `my_agv_base`, `my_agv_description`, `my_agv_nav2`, `my_agv_cartographer`에 있습니다. 해당 소스는 이 저장소에 없어 이 저장소만으로 전체 시스템을 재현할 수는 없습니다.
 
 ## Demo
-
-[![실기 AGV 주행 영상](docs/media/agv-real-hardware-demo.webp)](docs/media/agv-demo-highlight.mp4)
-
-이미지를 누르면 면접용 40초 하이라이트가 열립니다.
 
 - [전체 실기 주행 영상 — 2분 51초, 12.1MB](docs/media/agv-real-hardware-demo.mp4)
 - [외부 장애물 투입 구간 하이라이트 — 40초, 4.0MB](docs/media/agv-demo-highlight.mp4)
@@ -151,7 +161,7 @@ SLAM 파라미터는 하나의 YAML을 단일 원본으로 사용하며 지도 �
 
 ## 미디어 및 증거
 
-실기 주행 전체본, 면접용 하이라이트, 대표 이미지와 장애물 투입 장면을 `docs/media`에 추가했습니다. 다음 자료는 후속 촬영·측정 후 보완합니다.
+실기 주행 전체본, 40초 하이라이트, 대표 이미지와 장애물 투입 장면을 `docs/media`에 추가했습니다. 다음 자료는 후속 촬영·측정 후 보완합니다.
 
 1. 하드웨어 전체 구성 및 센서 장착 위치
 2. RViz의 map/odom/scan/TF 화면
@@ -171,7 +181,6 @@ SLAM 파라미터는 하나의 YAML을 단일 원본으로 사용하며 지도 �
 ## 저장소 안내
 
 - [Architecture](docs/ARCHITECTURE.md): 노드·토픽·TF 구조와 설계 판단
-- [Interview Guide](docs/INTERVIEW_GUIDE.md): 30초 소개, 발표 흐름, 예상 질문
 - [Validation](docs/VALIDATION.md): 자동 검사와 실기 측정 계획
 - [Troubleshooting](docs/TROUBLESHOOTING.md): DDS, TF, sim time, serial 점검
 - [Media Guide](docs/media/README.md): 추후 사진·영상 추가 규칙
